@@ -1,0 +1,100 @@
+body {
+  font-family: "Vazirmatn", sans-serif;
+  direction: rtl;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b, #172554);
+  color: #e5e7eb;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+h2 {
+  font-size: 26px;
+  font-weight: bold;
+  background: linear-gradient(to right, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 25px;
+}
+.card {
+  background: rgba(31, 41, 55, 0.7);
+  border: 1px solid rgba(55, 65, 81, 0.4);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.25);
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  backdrop-filter: blur(6px);
+}
+input {
+  background: rgba(17, 24, 39, 0.7);
+  border: 1px solid #374151;
+  border-radius: 8px;
+  color: #f1f5f9;
+  padding: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.3s;
+}
+input::placeholder {
+  color: #94a3b8;
+}
+input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 6px rgba(168, 85, 247, 0.6);
+}
+.addBtn {
+  background: linear-gradient(to right, #3b82f6, #6366f1, #8b5cf6);
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+}
+.addBtn:hover {
+  background: linear-gradient(to right, #8b5cf6, #ec4899);
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.45);
+}
+.search-box {
+  margin-top: 30px;
+}
+.search {
+  width: 350px;
+}
+.result {
+  background: rgba(31, 41, 55, 0.7);
+  border: 1px solid rgba(75, 85, 99, 0.4);
+  border-radius: 16px;
+  margin-top: 20px;
+  padding: 15px;
+  width: 350px;
+  min-height: 50px;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.15);
+}
+.result div {
+  padding: 8px;
+  border: 1px solid rgba(75, 85, 99, 0.3);
+  border-radius: 6px;
+  background: rgba(17, 24, 39, 0.5);
+  margin-bottom: 6px;
+  transition: background 0.3s;
+}
+.result div:hover {
+  background: rgba(75, 85, 99, 0.35);
+}
+.footer {
+  margin-top: 30px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+.www{
+    display: flex;
+}
