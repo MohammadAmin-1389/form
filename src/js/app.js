@@ -1,48 +1,84 @@
 let daneshAmoz = {
-  amoozan: [],
-  name: document.querySelector(".name"),
-  lname: document.querySelector(".lname"),
-  age: document.querySelector(".age"),
-  homme: document.querySelector(".home"),
-  addBtn: document.querySelector(".addBtn"),
-  search: document.querySelector(".search"),
-  result: document.querySelector(".result"),
-  addStudent: () => {
-    const st = {
-  name: daneshAmoz.name.value.trim(),
- lname: daneshAmoz.lname.value.trim(),
-   age: daneshAmoz.age.value.trim(),
-     home: daneshAmoz.homme.value.trim()
-  };
-   if (Object.values(st).some(v => !v)) {
-     alert("لطفاً همه‌ی فیلدها را پر کنید");
-      return;}
-   daneshAmoz.amoozan.push(st);
-   daneshAmoz.showamoozan(daneshAmoz.amoozan);
-  daneshAmoz.infoessse();},
-  showamoozan: (list) => {
-    daneshAmoz.result.innerHTML = "";
-    list.forEach((s, i) => {
-      daneshAmoz.result.innerHTML += `${i + 1}. ${s.name} ${s.lname} (${s.age} ساله از ${s.home})<br>`;
+hafeze:localStorage.getItem("daneshAmoz") ? JSON.parse(localStorage.getItem("daneshAmoz")):[],
+  amoozan : [] ,
+  name : document.querySelector(".name") ,
+  lname : document.querySelector(".lname") ,
+  age : document.querySelector(".age") ,
+  homme : document.querySelector(".home") ,
+
+  addBtn : document.querySelector(".addBtn") ,
+  search : document.querySelector(".search") ,
+  result : document.querySelector(".result") ,
+
+  sabt : ()=> {
+
+    let mozan = {
+     hafeze: localStorage.getItem("daneshAmoz") ? JSON.parse(localStorage.getItem("daneshAmoz")):[],
+      name : daneshAmoz.name.value.trim() ,
+      lname : daneshAmoz.lname.value.trim() ,
+      age : daneshAmoz.age.value.trim() ,
+      home : daneshAmoz.homme.value.trim()
+    } ;
+
+    if ( Object.values(mozan ).some(v => !v ) ) {
+
+      alert("همه فیلد هارو پر کن") 
+
+      return ;
+    }
+localStorage.setItem("daneshAmozan" , JSON.stringify(mozan))
+    daneshAmoz.amoozan.push( mozan ) ;
+    daneshAmoz.showamoozan( daneshAmoz.amoozan ) ;
+    daneshAmoz.infoessse() ;
+  } ,
+  showamoozan : ( list ) => {
+
+    daneshAmoz.result.innerHTML = "" ;
+
+    list.forEach( ( s , i ) => {
+
+      daneshAmoz.result.innerHTML += 
+      `${ i + 1 }. ${ s.name } ${ s.lname } ( ${ s.age } ساله از ${ s.home } )<br>` ;
     });
   },
-  infoessse: () => {
+
+  infoessse : ( ) => {
     daneshAmoz.name.value = "";
     daneshAmoz.lname.value = "";
     daneshAmoz.age.value = "";
     daneshAmoz.homme.value = "";
+
   },
-  searchamoozan: () => {
-const text = daneshAmoz.search.value.toLowerCase();
-    const filtered = daneshAmoz.amoozan.filter(s =>
-s.name.toLowerCase().includes(text) ||
-s.lname.toLowerCase().includes(text) ||
-s.home.toLowerCase().includes(text)
-);
-daneshAmoz.showamoozan(filtered);
+
+  searchamoozan : ()=> {
+
+    let matne = daneshAmoz.search.value;
+    let agarr = daneshAmoz.amoozan.agar( fehrest =>
+
+      fehrest.name.includes(matne ) ||
+      fehrest.lname.includes(matne ) ||
+      fehrest.home.includes(matne ) ||
+      fehrest.age.includes(matne )
+    );
+    daneshAmoz.showamoozan(agarr );
   },
-init:()=>{
-    daneshAmoz.addBtn.addEventListener("click", daneshAmoz.addStudent);
-    daneshAmoz.search.addEventListener("input", daneshAmoz.searchamoozan);
+
+  init : ()=> {
+
+    daneshAmoz.addBtn.addEventListener("click", daneshAmoz.sabt );
+    localStorage.setItem("daneshAmoz",JSON.stringify(daneshAmoz));
+    daneshAmoz.search.addEventListener( "input", daneshAmoz.searchamoozan ) ;
   }
-};daneshAmoz.init();
+};
+daneshAmoz.init();
+
+
+
+
+
+
+
+
+
+
+
